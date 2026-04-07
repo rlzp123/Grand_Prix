@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index - Sistema Retro</title>
+    <!-- Carregando fonte retrô -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Variáveis de cor */
+       :root {
+            --phosphor-main: #0088FC;
+            --phosphor-dim: #5293B3;
+            --bg-color: #050505;
+            --screen-bg: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'VT323', monospace;
+            overflow: hidden;
+            color: var(--phosphor-main);
+        }
+
+        .monitor-casing {
+            background: #222;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow:
+                0 0 0 10px #111,
+                0 20px 50px #0088FC;
+            width: 95%;
+            max-width: 1000px;
+            height: 85vh;
+            position: relative;
+        }
+
+        .crt-screen {
+            background-color: var(--screen-bg);
+            width: 100%;
+            height: 100%;
+            border-radius: 40px / 20px;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9);
+            border: 2px solid #111;
+            padding: 2rem;
+        }
+
+        .crt-screen::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .crt-screen::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        .crt-screen::-webkit-scrollbar-thumb {
+            background: var(--phosphor-dim);
+            border: 2px solid #000;
+        }
+
+        
+
+        .glow-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, transparent 0%, rgba(0,0,0,0.4) 80%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 2px var(--phosphor-dim), 0 0 8px var(--phosphor-main);
+        }
+
+        .nav-link {
+            display: block;
+            padding: 10px 12px;
+            text-decoration: none;
+            color: var(--phosphor-main);
+            border: 1px dashed var(--phosphor-dim);
+            transition: all 0.2s ease;
+            font-size: 1.5rem;
+            position: relative;
+            border-radius: 10px;
+        }
+
+        .nav-link:hover {
+            background-color: var(--phosphor-main);
+            color: #000;
+            text-shadow: none;
+            padding-left: 20px;
+            font-weight: bold;
+        }
+
+        .nav-link::before {
+            content: ">";
+            margin-right: 10px;
+            opacity: 0;
+        }
+
+        .nav-link:hover::before {
+            opacity: 1;
+        }
+
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+
+        .project-card {
+            border: 1px solid #00ffff;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-color: rgba(0, 136, 252, 0.05);
+        }
+
+        .project-card:hover {
+            background-color: #0088FC;
+            color: #000;
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 136, 252, 0.5);
+        }
+
+        .project-card img {
+            width: 96px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 999px;
+            margin: 0 auto 12px;
+            border: 2px solid #00ffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        @keyframes blinker {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes scrollScanlines {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 100%;
+            }
+        }
+
+        .logo-animada {
+    display: inline-block;
+    animation: subirDescer 2s ease-in-out infinite;
+}
+
+@keyframes subirDescer {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="monitor-casing">
+        <div class="crt-screen relative">
+            <!-- Camadas de Efeito -->
+            <div class="scanlines">
+                
+            </div>
+            <div class="glow-overlay"></div>
+
+
+            <!-- Tela de Boot (Inicialização) -->
+            <div id="boot-sequence" class="text-glow text-xl">
+
+            
+            <!-- Logo -->
+            <img src="./img/escuderia.png" width="200" height="200" class="logo-animada">
+
+
+                <p>Por que Torrent ?</p>
+                <br>
+                <p>O tubarão representa poder, velocidade e domínio no oceano.</p>
+                <p>O torrent (torrente) significa fluxo intenso, seja de água ou dados.</p>
+                <p>Os dois passam a ideia de força imparável.</p>
+                <br>
+                <p id="loading-text">INICIALIZANDO SISTEMA DE ARQUIVOS...</p>
+                <p class="mt-4"><span id="progress-bar"></span></p>
+            </div>
+
+            <!-- Conteúdo Principal -->
+            <div id="main-content" class="hidden relative z-0 h-full flex flex-col">
+                
+                <!-- Cabeçalho -->
+                <header class="border-b-2 border-[#00ffff] pb-4 mb-6 text-glow">
+                    <div class="flex justify-between items-end">
+                        <h1 class="text-4xl font-bold uppercase">Torrent 🔥</h1>
+                        <span class="text-sm blink">ONLINE</span>
+                    </div>
+                </header>
+
+                <main class="flex-grow overflow-y-auto pr-3">
+
+                   
+
+                    <section>
+                        <p class="mb-4 text-glow">SELECIONE UM ARQUIVO PARA EXECUTAR:</p>
+
+                        <ul class="space-y-3">
+                            <li>
+                                <a href="./luan/luan.html" class="nav-link">
+                                    <span class="mr-4">[DIR]</span> 01 - Luan Mendonça
+                                </a>
+                            </li>
+                            <li>
+                                <a href="./ribeiro/ribeiro.html" class="nav-link">
+                                    <span class="mr-4">[DIR]</span> 02 - Gabriel Ribeiro
+                                </a>
+                            </li>
+                            <li>
+                                <a href="./ryan/ryan.html" class="nav-link">
+                                    <span class="mr-4">[DIR]</span> 03 - Ryan Luca
+                                </a>
+                            </li>
+                            <li>
+                                <a href="./kevin/kevin.html" class="nav-link">
+                                    <span class="mr-4">[DIR]</span> 04 - Kevin Mendonça
+                                </a>
+                            </li>
+                        </ul>
+                    </section>
+
+                     <section class="mb-8">
+                        <h2 class="text-3xl text-glow mb-4 border-b border-[#00ffff] pb-2">
+                            MELHORES PROJETOS
+                        </h2>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+                            <a href="https://luan10112008.github.io/css-Pokemon/index.html" class="project-card">
+                                <img src="./img/luan.png" alt="Luan">
+                                <h3 class="text-2xl font-bold">Luan</h3>
+                                <p class="text-sm">Melhor Projeto</p>
+                            </a>
+
+                            <a href="https://biel0508200817.github.io/gabriel-tv-f1-V8/" class="project-card">
+                                <img src="./img/ribeiro.png" alt="Gabriel Ribeiro">
+                                <h3 class="text-2xl font-bold">Gabriel</h3>
+                                <p class="text-sm">Melhor Projeto</p>
+                            </a>
+
+                            <a href="https://rlzp123.github.io/Formul-rios-em-HTML/" class="project-card">
+                                <img src="./img/ryan.jpg" alt="Ryan">
+                                <h3 class="text-2xl font-bold">Ryan</h3>
+                                <p class="text-sm">Melhor Projeto</p>
+                            </a>
+
+                            <a href="https://biel0508200817.github.io/css-pokemon-kevin2/" class="project-card">
+                                <img src="./img/kevin.png" alt="Kevin">
+                                <h3 class="text-2xl font-bold">Kevin</h3>
+                                <p class="text-sm">Melhor Projeto</p>
+                            </a>
+
+                        </div>
+                    </section>
+
+                </main>
+
+                <!-- Rodapé -->
+                <footer class="mt-6 pt-4 border-t border-[#00ffff] text-sm text-glow flex justify-between">
+                    <span>MEMORIA LIVRE: 42KB</span>
+                    <span class="blink">_</span>
+                </footer>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        
+        
+        // Script para simular a inicialização (Boot)
+        document.addEventListener('DOMContentLoaded', () => {
+            const bootScreen = document.getElementById('boot-sequence');
+            const mainContent = document.getElementById('main-content');
+            const progressBar = document.getElementById('progress-bar');
+            const loadingText = document.getElementById('loading-text');
+
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 30) { // 30 blocos
+                    clearInterval(interval);
+                    setTimeout(showMainContent, 500);
+                } else {
+                    width++;
+                    progressBar.innerText = '█'.repeat(width);
+                }
+            }, 250); // Velocidade do loading
+
+            function showMainContent() {
+                loadingText.innerText = "SISTEMA CARREGADO COM SUCESSO.";
+                setTimeout(() => {
+                    bootScreen.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                }, 800);
+            }
+            
+            // Efeito sonoro de clique (opcional, mudo por padrão, mas a lógica visual está aqui)
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    // Feedback visual imediato antes de navegar
+                    link.style.backgroundColor = '#fff';
+                    link.style.color = '#000';
+                });
+            });
+        });
+
+        
+    </script>
+</body>
+</html>
